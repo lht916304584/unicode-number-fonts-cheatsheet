@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unicode Number Fonts Cheat Sheet &amp; Codepoint Reference</title>
+  <meta name="description" content="Developer and creator reference for Unicode number fonts (bold, double-struck, superscript, circled 1-50, Roman numerals, and fractions) with instant preview." />
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; color: #0f172a; line-height: 1.6; background: #f8fafc; }
+    header { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 28px; margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .cta { display: inline-block; margin-top: 10px; background: #4f46e5; color: #fff; text-decoration: none; font-weight: 600; padding: 9px 16px; border-radius: 10px; }
+    .cta:hover { background: #4338ca; }
+    .demo { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 22px; margin-bottom: 24px; }
+    input { width: 100%; box-sizing: border-box; font-size: 1.1rem; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
+    th { background: #f1f5f9; font-weight: 700; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+    .sample { font-size: 1.15rem; letter-spacing: 0.04em; }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .links a { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; color: #334155; text-decoration: none; font-weight: 500; }
+    .links a:hover { border-color: #6366f1; color: #4f46e5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unicode Number Fonts Cheat Sheet</h1>
+    <p>Open-source quick reference for Unicode mathematical digits, superscripts/subscripts, enclosed circled numbers (<code>①–㊿</code>), Roman numerals, and vulgar fractions.</p>
+    <a class="cta" href="https://fontnumbers.com/">Open Full 64+ Font Numbers Generator →</a>
+  </header>
+
+  <section class="demo">
+    <label for="numInput"><strong>Live Codepoint Tester:</strong> Type any digits or year below</label>
+    <input id="numInput" type="text" value="2026 · 11:11 · #01" />
+    <table>
+      <thead>
+        <tr><th>Style</th><th>Unicode Block</th><th>Live Output</th></tr>
+      </thead>
+      <tbody id="previewBody"></tbody>
+    </table>
+  </section>
+
+  <h2>Specialized Unicode Number Tools</h2>
+  <div class="links">
+    <a href="https://fontnumbers.com/">64+ Font Numbers Generator</a>
+    <a href="https://fontnumbers.com/cute-number-fonts">Cute &amp; Aesthetic Bio Numbers</a>
+    <a href="https://fontnumbers.com/circled-numbers">Circled Numbers ①–㊿ &amp; Step Lists</a>
+    <a href="https://fontnumbers.com/superscript-subscript-numbers">Tiny Superscript ¹²³ &amp; Subscript ₁₂₃</a>
+    <a href="https://fontnumbers.com/roman-numeral-fonts">Roman Numeral Date &amp; Number Tool</a>
+    <a href="https://fontnumbers.com/bold-gothic-numbers">Bold, Gothic &amp; Double-Struck Digits</a>
+    <a href="https://fontnumbers.com/aesthetic-date-bio-styler">Birthday &amp; 11:11 Bio Date Styler</a>
+    <a href="https://fontnumbers.com/gaming-number-tags">Gaming Number Fonts &amp; Clan Tags</a>
+    <a href="https://fontnumbers.com/tally-marks-counting-symbols">Tally Marks &amp; Fraction Symbols</a>
+  </div>
+
+  <script>
+    const STYLES = [
+      { name: 'Math Bold Serif', block: 'U+1D7CE', fn: (n) => String.fromCodePoint(0x1d7ce + n) },
+      { name: 'Double-Struck', block: 'U+1D7D8', fn: (n) => String.fromCodePoint(0x1d7d8 + n) },
+      { name: 'Math Sans Bold', block: 'U+1D7EC', fn: (n) => String.fromCodePoint(0x1d7ec + n) },
+      { name: 'Math Monospace', block: 'U+1D7F6', fn: (n) => String.fromCodePoint(0x1d7f6 + n) },
+      { name: 'Superscript', block: 'U+2070 / Latin-1', fn: (n) => ['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'][n] },
+      { name: 'Subscript', block: 'U+2080', fn: (n) => ['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'][n] },
+      { name: 'Circled Digits', block: 'U+2460 / U+24EA', fn: (n) => ['⓪','①','②','③','④','⑤','⑥','⑦','⑧','⑨'][n] },
+      { name: 'Fullwidth Wide', block: 'U+FF10', fn: (n) => String.fromCodePoint(0xff10 + n) }
+    ];
+    const input = document.getElementById('numInput');
+    const tbody = document.getElementById('previewBody');
+    function render() {
+      const val = input.value;
+      tbody.innerHTML = STYLES.map((s) => {
+        const out = val.replace(/[0-9]/g, (d) => s.fn(Number(d)));
+        return '<tr><td><strong>' + s.name + '</strong></td><td><code>' + s.block + '</code></td><td class="sample">' + out + '</td></tr>';
+      }).join('');
+    }
+    input.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
